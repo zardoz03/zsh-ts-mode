@@ -1,5 +1,19 @@
-;-*- lexical-binding: t -*-
-;;; Commentary: 
+;;; zsh-ts-mode.el --- zsh treesit mode  -*- lexical-binding: t; -*-
+;;
+;; Copyright (C) 2025 zardoz03
+;;
+;; Author: zardoz03 <zardoz030@gmail.com>
+;; Maintainer: zardoz03 <zardoz030@gmail.com>
+;; Created: December 29, 2025
+;; Modified: December 29, 2025
+;; Version: 0.0.1
+;; Keywords: progmodes
+;; Homepage: https://github.com/zardoz03/zsh-ts-mode
+;; Package-Requires: ((emacs "30.1"))
+;;
+;; This file is not part of GNU Emacs.
+;;
+;;; Commentary:
 ;; this is mostly just me copying `bash-ts-mode' from emacs source btw.
 ;; i am only doing this to get access to the treesitter tree in a ZSH
 ;; buffer
@@ -52,7 +66,7 @@ not written in ZSH."
 
 (defvar zsh-ts-mode--redirect-recursing nil)
 (defun zsh-ts-mode--redirect-bash-ts-mode (oldfn)
-  "Redirect to `sh-mode' if the current file is not written in Bash or sh.
+  "Redirect to `sh-mode' if the current file is not written in zsh.
 OLDFN should be `bash-ts-mode'."
   (let ((zsh-ts-mode--redirect-recursing zsh-ts-mode--redirect-recursing))
     (funcall (if (or delay-mode-hooks zsh-ts-mode--redirect-recursing)
